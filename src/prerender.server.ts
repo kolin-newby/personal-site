@@ -14,7 +14,12 @@ export const serverClient = (apiUrl: string) => {
     apiUrl,
     process.env.API_PROXY_TARGET || process.env.URL || "http://localhost:3000"
   ).toString();
-  return { endpoint, client: createClient(endpoint) };
+  return {
+    endpoint,
+    // Node's fetch sends "node" as its User-Agent, which gets a 403 from
+    // Netlify's build machines (directly or through the /api proxy).
+    client: createClient(endpoint, { "User-Agent": "personal-site-prerender" })
+  };
 };
 
 // Failing the deploy keeps the last good version live. Locally the pages

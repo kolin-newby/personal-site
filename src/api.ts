@@ -25,8 +25,12 @@ export type GraphQLClient = {
 };
 
 // A minimal client over fetch: POSTs the operation and returns `data`, or
-// throws if the response isn't OK or carries any GraphQL errors.
-export const createClient = (endpoint: string): GraphQLClient => ({
+// throws if the response isn't OK or carries any GraphQL errors. `headers`
+// are sent with every request, after the defaults.
+export const createClient = (
+  endpoint: string,
+  headers: Record<string, string> = {},
+): GraphQLClient => ({
   async request(document, variables) {
     const res = await fetch(endpoint, {
       method: "POST",
@@ -34,6 +38,7 @@ export const createClient = (endpoint: string): GraphQLClient => ({
       headers: {
         "Content-Type": "application/json",
         Accept: "application/graphql-response+json, application/json",
+        ...headers,
       },
       body: JSON.stringify({ query: print(document), variables }),
     });

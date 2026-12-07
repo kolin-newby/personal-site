@@ -90,4 +90,14 @@ query GetSiteData {
       }
     }
   }
+  # The heading and text at the top of the Content page.
+  contentIntro {
+    title
+    body
+  }
+  # Keystone only returns published articles to the site (Article's query
+  # access filter), so there's no status filter here.
+  articles(orderBy: [{ publishedAt: desc }]) {
+    ...ArticleSummary
+  }
 }

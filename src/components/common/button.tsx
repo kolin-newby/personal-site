@@ -2,6 +2,7 @@ import React, { useRef, useState } from "react";
 import { motion, useMotionValue, useSpring } from "motion/react";
 import { useGradientColor } from "@/common/gradient-color";
 import { usePrefersReducedMotion } from "@/common/use-media-query";
+import { PULL_SPRING, pullToward } from "@/common/cursor-pull";
 
 type Props = Omit<React.HTMLAttributes<HTMLElement>, "children"> & {
   href?: string | null;
@@ -22,10 +23,6 @@ type Props = Omit<React.HTMLAttributes<HTMLElement>, "children"> & {
   iconClassName?: string;
 };
 
-// How far the background is allowed to drift toward the cursor, in px.
-const MAX_PULL = 6;
-const PULL_STRENGTH = 0.3;
-
 // Fraction of the finger's movement the background follows while dragging.
 const DRAG_STRENGTH = 0.6;
 // Minimum movement before a touch counts as a drag rather than a tap, so the
@@ -35,8 +32,6 @@ const DRAG_THRESHOLD_PX = 4;
 // background snaps back - keeps the "outer bounds" from being as tight as
 // the button's (small) hit box.
 const DRAG_BOUNDS_PADDING_PX = 60;
-
-const clamp = (value: number) => Math.max(-MAX_PULL, Math.min(MAX_PULL, value));
 
 const cx = (...classes: (string | false | null | undefined)[]) =>
   classes.filter(Boolean).join(" ");
@@ -62,8 +57,8 @@ const Button = ({
   const [hovered, setHovered] = useState(false);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-  const springX = useSpring(x, { stiffness: 250, damping: 22, mass: 0.3 });
-  const springY = useSpring(y, { stiffness: 250, damping: 22, mass: 0.3 });
+  const springX = useSpring(x, PULL_SPRING);
+  const springY = useSpring(y, PULL_SPRING);
   const gradientColor = useGradientColor(buttonIndex);
 
   // Tracks whether the current gesture moved enough to count as a drag, so
@@ -140,9 +135,13 @@ const Button = ({
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     if (prefersReducedMotion) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    x.set(clamp((e.clientX - rect.left - rect.width / 2) * PULL_STRENGTH));
-    y.set(clamp((e.clientY - rect.top - rect.height / 2) * PULL_STRENGTH));
+    const pull = pullToward(
+      e.currentTarget.getBoundingClientRect(),
+      e.clientX,
+      e.clientY
+    );
+    x.set(pull.x);
+    y.set(pull.y);
   };
 
   const handleMouseLeave = () => {

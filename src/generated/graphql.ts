@@ -12,9 +12,124 @@ export type Scalars = {
   Boolean: { input: boolean; output: boolean; }
   Int: { input: number; output: number; }
   Float: { input: number; output: number; }
-  DateTime: { input: unknown; output: unknown; }
+  CalendarDay: { input: string; output: string; }
+  DateTime: { input: string; output: string; }
+  /** The `JSON` scalar type represents JSON values as specified by [ECMA-404](http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf). */
   JSON: { input: unknown; output: unknown; }
+  /** The `Upload` scalar type represents a file upload. */
   Upload: { input: unknown; output: unknown; }
+};
+
+export type Article = {
+  __typename?: 'Article';
+  content?: Maybe<Article_Content_Document>;
+  coverImage?: Maybe<CustomImage>;
+  furtherReading?: Maybe<Array<Source>>;
+  furtherReadingCount?: Maybe<Scalars['Int']['output']>;
+  id: Scalars['ID']['output'];
+  keywords?: Maybe<Array<Keyword>>;
+  keywordsCount?: Maybe<Scalars['Int']['output']>;
+  publishedAt?: Maybe<Scalars['DateTime']['output']>;
+  slug?: Maybe<Scalars['String']['output']>;
+  status?: Maybe<Scalars['String']['output']>;
+  summary?: Maybe<Scalars['String']['output']>;
+  title?: Maybe<Scalars['String']['output']>;
+};
+
+
+export type ArticleFurtherReadingArgs = {
+  cursor?: InputMaybe<SourceWhereUniqueInput>;
+  orderBy?: Array<SourceOrderByInput>;
+  skip?: Scalars['Int']['input'];
+  take?: InputMaybe<Scalars['Int']['input']>;
+  where?: SourceWhereInput;
+};
+
+
+export type ArticleFurtherReadingCountArgs = {
+  where?: SourceWhereInput;
+};
+
+
+export type ArticleKeywordsArgs = {
+  cursor?: InputMaybe<KeywordWhereUniqueInput>;
+  orderBy?: Array<KeywordOrderByInput>;
+  skip?: Scalars['Int']['input'];
+  take?: InputMaybe<Scalars['Int']['input']>;
+  where?: KeywordWhereInput;
+};
+
+
+export type ArticleKeywordsCountArgs = {
+  where?: KeywordWhereInput;
+};
+
+export type ArticleCreateInput = {
+  content?: InputMaybe<Scalars['JSON']['input']>;
+  coverImage?: InputMaybe<CustomImageRelateToOneForCreateInput>;
+  furtherReading?: InputMaybe<SourceRelateToManyForCreateInput>;
+  keywords?: InputMaybe<KeywordRelateToManyForCreateInput>;
+  publishedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  slug?: InputMaybe<Scalars['String']['input']>;
+  status?: InputMaybe<Scalars['String']['input']>;
+  summary?: InputMaybe<Scalars['String']['input']>;
+  title?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type ArticleOrderByInput = {
+  id?: InputMaybe<OrderDirection>;
+  publishedAt?: InputMaybe<OrderDirection>;
+  slug?: InputMaybe<OrderDirection>;
+  status?: InputMaybe<OrderDirection>;
+  summary?: InputMaybe<OrderDirection>;
+  title?: InputMaybe<OrderDirection>;
+};
+
+export type ArticleUpdateArgs = {
+  data: ArticleUpdateInput;
+  where: ArticleWhereUniqueInput;
+};
+
+export type ArticleUpdateInput = {
+  content?: InputMaybe<Scalars['JSON']['input']>;
+  coverImage?: InputMaybe<CustomImageRelateToOneForUpdateInput>;
+  furtherReading?: InputMaybe<SourceRelateToManyForUpdateInput>;
+  keywords?: InputMaybe<KeywordRelateToManyForUpdateInput>;
+  publishedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  slug?: InputMaybe<Scalars['String']['input']>;
+  status?: InputMaybe<Scalars['String']['input']>;
+  summary?: InputMaybe<Scalars['String']['input']>;
+  title?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type ArticleWhereInput = {
+  AND?: InputMaybe<Array<ArticleWhereInput>>;
+  NOT?: InputMaybe<Array<ArticleWhereInput>>;
+  OR?: InputMaybe<Array<ArticleWhereInput>>;
+  coverImage?: InputMaybe<CustomImageWhereInput>;
+  furtherReading?: InputMaybe<SourceManyRelationFilter>;
+  id?: InputMaybe<IdFilter>;
+  keywords?: InputMaybe<KeywordManyRelationFilter>;
+  publishedAt?: InputMaybe<DateTimeNullableFilter>;
+  slug?: InputMaybe<StringFilter>;
+  status?: InputMaybe<StringFilter>;
+  summary?: InputMaybe<StringFilter>;
+  title?: InputMaybe<StringFilter>;
+};
+
+export type ArticleWhereUniqueInput = {
+  id?: InputMaybe<Scalars['ID']['input']>;
+  slug?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type Article_Content_Document = {
+  __typename?: 'Article_content_Document';
+  document: Scalars['JSON']['output'];
+};
+
+
+export type Article_Content_DocumentDocumentArgs = {
+  hydrateRelationships?: Scalars['Boolean']['input'];
 };
 
 export type AuthenticatedItem = User;
@@ -85,6 +200,58 @@ export type Bio_Content_DocumentDocumentArgs = {
 export type BooleanFilter = {
   equals?: InputMaybe<Scalars['Boolean']['input']>;
   not?: InputMaybe<BooleanFilter>;
+};
+
+export type CalendarDayNullableFilter = {
+  equals?: InputMaybe<Scalars['CalendarDay']['input']>;
+  gt?: InputMaybe<Scalars['CalendarDay']['input']>;
+  gte?: InputMaybe<Scalars['CalendarDay']['input']>;
+  in?: InputMaybe<Array<Scalars['CalendarDay']['input']>>;
+  lt?: InputMaybe<Scalars['CalendarDay']['input']>;
+  lte?: InputMaybe<Scalars['CalendarDay']['input']>;
+  not?: InputMaybe<CalendarDayNullableFilter>;
+  notIn?: InputMaybe<Array<Scalars['CalendarDay']['input']>>;
+};
+
+export type ContentIntro = {
+  __typename?: 'ContentIntro';
+  body?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  title?: Maybe<Scalars['String']['output']>;
+};
+
+export type ContentIntroCreateInput = {
+  body?: InputMaybe<Scalars['String']['input']>;
+  title?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type ContentIntroOrderByInput = {
+  body?: InputMaybe<OrderDirection>;
+  id?: InputMaybe<OrderDirection>;
+  title?: InputMaybe<OrderDirection>;
+};
+
+export type ContentIntroUpdateArgs = {
+  data: ContentIntroUpdateInput;
+  where?: ContentIntroWhereUniqueInput;
+};
+
+export type ContentIntroUpdateInput = {
+  body?: InputMaybe<Scalars['String']['input']>;
+  title?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type ContentIntroWhereInput = {
+  AND?: InputMaybe<Array<ContentIntroWhereInput>>;
+  NOT?: InputMaybe<Array<ContentIntroWhereInput>>;
+  OR?: InputMaybe<Array<ContentIntroWhereInput>>;
+  body?: InputMaybe<StringFilter>;
+  id?: InputMaybe<IdFilter>;
+  title?: InputMaybe<StringFilter>;
+};
+
+export type ContentIntroWhereUniqueInput = {
+  id?: InputMaybe<Scalars['ID']['input']>;
 };
 
 export type CreateInitialUserInput = {
@@ -185,6 +352,17 @@ export type CustomImageRelateToManyForUpdateInput = {
   create?: InputMaybe<Array<CustomImageCreateInput>>;
   disconnect?: InputMaybe<Array<CustomImageWhereUniqueInput>>;
   set?: InputMaybe<Array<CustomImageWhereUniqueInput>>;
+};
+
+export type CustomImageRelateToOneForCreateInput = {
+  connect?: InputMaybe<CustomImageWhereUniqueInput>;
+  create?: InputMaybe<CustomImageCreateInput>;
+};
+
+export type CustomImageRelateToOneForUpdateInput = {
+  connect?: InputMaybe<CustomImageWhereUniqueInput>;
+  create?: InputMaybe<CustomImageCreateInput>;
+  disconnect?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 export type CustomImageUpdateArgs = {
@@ -705,6 +883,8 @@ export type KeywordWhereUniqueInput = {
 
 export type Link = {
   __typename?: 'Link';
+  children?: Maybe<Array<Link>>;
+  childrenCount?: Maybe<Scalars['Int']['output']>;
   downloadFile?: Maybe<CustomFile>;
   downloadValue?: Maybe<Scalars['String']['output']>;
   icon?: Maybe<Icon>;
@@ -712,16 +892,33 @@ export type Link = {
   isDownload?: Maybe<Scalars['Boolean']['output']>;
   label?: Maybe<Scalars['String']['output']>;
   newTab?: Maybe<Scalars['Boolean']['output']>;
+  parent?: Maybe<Link>;
   url?: Maybe<Scalars['String']['output']>;
 };
 
+
+export type LinkChildrenArgs = {
+  cursor?: InputMaybe<LinkWhereUniqueInput>;
+  orderBy?: Array<LinkOrderByInput>;
+  skip?: Scalars['Int']['input'];
+  take?: InputMaybe<Scalars['Int']['input']>;
+  where?: LinkWhereInput;
+};
+
+
+export type LinkChildrenCountArgs = {
+  where?: LinkWhereInput;
+};
+
 export type LinkCreateInput = {
+  children?: InputMaybe<LinkRelateToManyForCreateInput>;
   downloadFile?: InputMaybe<CustomFileRelateToOneForCreateInput>;
   downloadValue?: InputMaybe<Scalars['String']['input']>;
   icon?: InputMaybe<IconRelateToOneForCreateInput>;
   isDownload?: InputMaybe<Scalars['Boolean']['input']>;
   label?: InputMaybe<Scalars['String']['input']>;
   newTab?: InputMaybe<Scalars['Boolean']['input']>;
+  parent?: InputMaybe<LinkRelateToOneForCreateInput>;
   url?: InputMaybe<Scalars['String']['input']>;
 };
 
@@ -769,12 +966,14 @@ export type LinkUpdateArgs = {
 };
 
 export type LinkUpdateInput = {
+  children?: InputMaybe<LinkRelateToManyForUpdateInput>;
   downloadFile?: InputMaybe<CustomFileRelateToOneForUpdateInput>;
   downloadValue?: InputMaybe<Scalars['String']['input']>;
   icon?: InputMaybe<IconRelateToOneForUpdateInput>;
   isDownload?: InputMaybe<Scalars['Boolean']['input']>;
   label?: InputMaybe<Scalars['String']['input']>;
   newTab?: InputMaybe<Scalars['Boolean']['input']>;
+  parent?: InputMaybe<LinkRelateToOneForUpdateInput>;
   url?: InputMaybe<Scalars['String']['input']>;
 };
 
@@ -782,6 +981,7 @@ export type LinkWhereInput = {
   AND?: InputMaybe<Array<LinkWhereInput>>;
   NOT?: InputMaybe<Array<LinkWhereInput>>;
   OR?: InputMaybe<Array<LinkWhereInput>>;
+  children?: InputMaybe<LinkManyRelationFilter>;
   downloadFile?: InputMaybe<CustomFileWhereInput>;
   downloadValue?: InputMaybe<StringFilter>;
   icon?: InputMaybe<IconWhereInput>;
@@ -789,6 +989,7 @@ export type LinkWhereInput = {
   isDownload?: InputMaybe<BooleanFilter>;
   label?: InputMaybe<StringFilter>;
   newTab?: InputMaybe<BooleanFilter>;
+  parent?: InputMaybe<LinkWhereInput>;
   url?: InputMaybe<StringFilter>;
 };
 
@@ -800,8 +1001,12 @@ export type LinkWhereUniqueInput = {
 export type Mutation = {
   __typename?: 'Mutation';
   authenticateUserWithPassword?: Maybe<UserAuthenticationWithPasswordResult>;
+  createArticle?: Maybe<Article>;
+  createArticles?: Maybe<Array<Maybe<Article>>>;
   createBio?: Maybe<Bio>;
   createBios?: Maybe<Array<Maybe<Bio>>>;
+  createContentIntro?: Maybe<ContentIntro>;
+  createContentIntros?: Maybe<Array<Maybe<ContentIntro>>>;
   createCustomFile?: Maybe<CustomFile>;
   createCustomFiles?: Maybe<Array<Maybe<CustomFile>>>;
   createCustomImage?: Maybe<CustomImage>;
@@ -827,10 +1032,16 @@ export type Mutation = {
   createProjects?: Maybe<Array<Maybe<Project>>>;
   createRepositoryLink?: Maybe<RepositoryLink>;
   createRepositoryLinks?: Maybe<Array<Maybe<RepositoryLink>>>;
+  createSource?: Maybe<Source>;
+  createSources?: Maybe<Array<Maybe<Source>>>;
   createUser?: Maybe<User>;
   createUsers?: Maybe<Array<Maybe<User>>>;
+  deleteArticle?: Maybe<Article>;
+  deleteArticles?: Maybe<Array<Maybe<Article>>>;
   deleteBio?: Maybe<Bio>;
   deleteBios?: Maybe<Array<Maybe<Bio>>>;
+  deleteContentIntro?: Maybe<ContentIntro>;
+  deleteContentIntros?: Maybe<Array<Maybe<ContentIntro>>>;
   deleteCustomFile?: Maybe<CustomFile>;
   deleteCustomFiles?: Maybe<Array<Maybe<CustomFile>>>;
   deleteCustomImage?: Maybe<CustomImage>;
@@ -855,11 +1066,17 @@ export type Mutation = {
   deleteProjects?: Maybe<Array<Maybe<Project>>>;
   deleteRepositoryLink?: Maybe<RepositoryLink>;
   deleteRepositoryLinks?: Maybe<Array<Maybe<RepositoryLink>>>;
+  deleteSource?: Maybe<Source>;
+  deleteSources?: Maybe<Array<Maybe<Source>>>;
   deleteUser?: Maybe<User>;
   deleteUsers?: Maybe<Array<Maybe<User>>>;
   endSession: Scalars['Boolean']['output'];
+  updateArticle?: Maybe<Article>;
+  updateArticles?: Maybe<Array<Maybe<Article>>>;
   updateBio?: Maybe<Bio>;
   updateBios?: Maybe<Array<Maybe<Bio>>>;
+  updateContentIntro?: Maybe<ContentIntro>;
+  updateContentIntros?: Maybe<Array<Maybe<ContentIntro>>>;
   updateCustomFile?: Maybe<CustomFile>;
   updateCustomFiles?: Maybe<Array<Maybe<CustomFile>>>;
   updateCustomImage?: Maybe<CustomImage>;
@@ -884,6 +1101,8 @@ export type Mutation = {
   updateProjects?: Maybe<Array<Maybe<Project>>>;
   updateRepositoryLink?: Maybe<RepositoryLink>;
   updateRepositoryLinks?: Maybe<Array<Maybe<RepositoryLink>>>;
+  updateSource?: Maybe<Source>;
+  updateSources?: Maybe<Array<Maybe<Source>>>;
   updateUser?: Maybe<User>;
   updateUsers?: Maybe<Array<Maybe<User>>>;
 };
@@ -895,6 +1114,16 @@ export type MutationAuthenticateUserWithPasswordArgs = {
 };
 
 
+export type MutationCreateArticleArgs = {
+  data: ArticleCreateInput;
+};
+
+
+export type MutationCreateArticlesArgs = {
+  data: Array<ArticleCreateInput>;
+};
+
+
 export type MutationCreateBioArgs = {
   data: BioCreateInput;
 };
@@ -902,6 +1131,16 @@ export type MutationCreateBioArgs = {
 
 export type MutationCreateBiosArgs = {
   data: Array<BioCreateInput>;
+};
+
+
+export type MutationCreateContentIntroArgs = {
+  data: ContentIntroCreateInput;
+};
+
+
+export type MutationCreateContentIntrosArgs = {
+  data: Array<ContentIntroCreateInput>;
 };
 
 
@@ -1030,6 +1269,16 @@ export type MutationCreateRepositoryLinksArgs = {
 };
 
 
+export type MutationCreateSourceArgs = {
+  data: SourceCreateInput;
+};
+
+
+export type MutationCreateSourcesArgs = {
+  data: Array<SourceCreateInput>;
+};
+
+
 export type MutationCreateUserArgs = {
   data: UserCreateInput;
 };
@@ -1040,6 +1289,16 @@ export type MutationCreateUsersArgs = {
 };
 
 
+export type MutationDeleteArticleArgs = {
+  where: ArticleWhereUniqueInput;
+};
+
+
+export type MutationDeleteArticlesArgs = {
+  where: Array<ArticleWhereUniqueInput>;
+};
+
+
 export type MutationDeleteBioArgs = {
   where?: BioWhereUniqueInput;
 };
@@ -1047,6 +1306,16 @@ export type MutationDeleteBioArgs = {
 
 export type MutationDeleteBiosArgs = {
   where: Array<BioWhereUniqueInput>;
+};
+
+
+export type MutationDeleteContentIntroArgs = {
+  where?: ContentIntroWhereUniqueInput;
+};
+
+
+export type MutationDeleteContentIntrosArgs = {
+  where: Array<ContentIntroWhereUniqueInput>;
 };
 
 
@@ -1170,6 +1439,16 @@ export type MutationDeleteRepositoryLinksArgs = {
 };
 
 
+export type MutationDeleteSourceArgs = {
+  where: SourceWhereUniqueInput;
+};
+
+
+export type MutationDeleteSourcesArgs = {
+  where: Array<SourceWhereUniqueInput>;
+};
+
+
 export type MutationDeleteUserArgs = {
   where: UserWhereUniqueInput;
 };
@@ -1177,6 +1456,17 @@ export type MutationDeleteUserArgs = {
 
 export type MutationDeleteUsersArgs = {
   where: Array<UserWhereUniqueInput>;
+};
+
+
+export type MutationUpdateArticleArgs = {
+  data: ArticleUpdateInput;
+  where: ArticleWhereUniqueInput;
+};
+
+
+export type MutationUpdateArticlesArgs = {
+  data: Array<ArticleUpdateArgs>;
 };
 
 
@@ -1188,6 +1478,17 @@ export type MutationUpdateBioArgs = {
 
 export type MutationUpdateBiosArgs = {
   data: Array<BioUpdateArgs>;
+};
+
+
+export type MutationUpdateContentIntroArgs = {
+  data: ContentIntroUpdateInput;
+  where?: ContentIntroWhereUniqueInput;
+};
+
+
+export type MutationUpdateContentIntrosArgs = {
+  data: Array<ContentIntroUpdateArgs>;
 };
 
 
@@ -1320,6 +1621,17 @@ export type MutationUpdateRepositoryLinkArgs = {
 
 export type MutationUpdateRepositoryLinksArgs = {
   data: Array<RepositoryLinkUpdateArgs>;
+};
+
+
+export type MutationUpdateSourceArgs = {
+  data: SourceUpdateInput;
+  where: SourceWhereUniqueInput;
+};
+
+
+export type MutationUpdateSourcesArgs = {
+  data: Array<SourceUpdateArgs>;
 };
 
 
@@ -1574,10 +1886,16 @@ export type Project_Description_DocumentDocumentArgs = {
 
 export type Query = {
   __typename?: 'Query';
+  article?: Maybe<Article>;
+  articles?: Maybe<Array<Article>>;
+  articlesCount?: Maybe<Scalars['Int']['output']>;
   authenticatedItem?: Maybe<AuthenticatedItem>;
   bio?: Maybe<Bio>;
   bios?: Maybe<Array<Bio>>;
   biosCount?: Maybe<Scalars['Int']['output']>;
+  contentIntro?: Maybe<ContentIntro>;
+  contentIntros?: Maybe<Array<ContentIntro>>;
+  contentIntrosCount?: Maybe<Scalars['Int']['output']>;
   customFile?: Maybe<CustomFile>;
   customFiles?: Maybe<Array<CustomFile>>;
   customFilesCount?: Maybe<Scalars['Int']['output']>;
@@ -1615,9 +1933,31 @@ export type Query = {
   repositoryLink?: Maybe<RepositoryLink>;
   repositoryLinks?: Maybe<Array<RepositoryLink>>;
   repositoryLinksCount?: Maybe<Scalars['Int']['output']>;
+  source?: Maybe<Source>;
+  sources?: Maybe<Array<Source>>;
+  sourcesCount?: Maybe<Scalars['Int']['output']>;
   user?: Maybe<User>;
   users?: Maybe<Array<User>>;
   usersCount?: Maybe<Scalars['Int']['output']>;
+};
+
+
+export type QueryArticleArgs = {
+  where: ArticleWhereUniqueInput;
+};
+
+
+export type QueryArticlesArgs = {
+  cursor?: InputMaybe<ArticleWhereUniqueInput>;
+  orderBy?: Array<ArticleOrderByInput>;
+  skip?: Scalars['Int']['input'];
+  take?: InputMaybe<Scalars['Int']['input']>;
+  where?: ArticleWhereInput;
+};
+
+
+export type QueryArticlesCountArgs = {
+  where?: ArticleWhereInput;
 };
 
 
@@ -1637,6 +1977,25 @@ export type QueryBiosArgs = {
 
 export type QueryBiosCountArgs = {
   where?: BioWhereInput;
+};
+
+
+export type QueryContentIntroArgs = {
+  where?: ContentIntroWhereUniqueInput;
+};
+
+
+export type QueryContentIntrosArgs = {
+  cursor?: InputMaybe<ContentIntroWhereUniqueInput>;
+  orderBy?: Array<ContentIntroOrderByInput>;
+  skip?: Scalars['Int']['input'];
+  take?: InputMaybe<Scalars['Int']['input']>;
+  where?: ContentIntroWhereInput;
+};
+
+
+export type QueryContentIntrosCountArgs = {
+  where?: ContentIntroWhereInput;
 };
 
 
@@ -1868,6 +2227,25 @@ export type QueryRepositoryLinksCountArgs = {
 };
 
 
+export type QuerySourceArgs = {
+  where: SourceWhereUniqueInput;
+};
+
+
+export type QuerySourcesArgs = {
+  cursor?: InputMaybe<SourceWhereUniqueInput>;
+  orderBy?: Array<SourceOrderByInput>;
+  skip?: Scalars['Int']['input'];
+  take?: InputMaybe<Scalars['Int']['input']>;
+  where?: SourceWhereInput;
+};
+
+
+export type QuerySourcesCountArgs = {
+  where?: SourceWhereInput;
+};
+
+
 export type QueryUserArgs = {
   where: UserWhereUniqueInput;
 };
@@ -1946,6 +2324,95 @@ export type RepositoryLinkWhereInput = {
 export type RepositoryLinkWhereUniqueInput = {
   id?: InputMaybe<Scalars['ID']['input']>;
   title?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type Source = {
+  __typename?: 'Source';
+  accessedDate?: Maybe<Scalars['CalendarDay']['output']>;
+  authors?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  kind?: Maybe<Scalars['String']['output']>;
+  notes?: Maybe<Scalars['String']['output']>;
+  publishedDate?: Maybe<Scalars['CalendarDay']['output']>;
+  publisher?: Maybe<Scalars['String']['output']>;
+  title?: Maybe<Scalars['String']['output']>;
+  url?: Maybe<Scalars['String']['output']>;
+};
+
+export type SourceCreateInput = {
+  accessedDate?: InputMaybe<Scalars['CalendarDay']['input']>;
+  authors?: InputMaybe<Scalars['String']['input']>;
+  kind?: InputMaybe<Scalars['String']['input']>;
+  notes?: InputMaybe<Scalars['String']['input']>;
+  publishedDate?: InputMaybe<Scalars['CalendarDay']['input']>;
+  publisher?: InputMaybe<Scalars['String']['input']>;
+  title?: InputMaybe<Scalars['String']['input']>;
+  url?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type SourceManyRelationFilter = {
+  every?: InputMaybe<SourceWhereInput>;
+  none?: InputMaybe<SourceWhereInput>;
+  some?: InputMaybe<SourceWhereInput>;
+};
+
+export type SourceOrderByInput = {
+  accessedDate?: InputMaybe<OrderDirection>;
+  authors?: InputMaybe<OrderDirection>;
+  id?: InputMaybe<OrderDirection>;
+  kind?: InputMaybe<OrderDirection>;
+  notes?: InputMaybe<OrderDirection>;
+  publishedDate?: InputMaybe<OrderDirection>;
+  publisher?: InputMaybe<OrderDirection>;
+  title?: InputMaybe<OrderDirection>;
+  url?: InputMaybe<OrderDirection>;
+};
+
+export type SourceRelateToManyForCreateInput = {
+  connect?: InputMaybe<Array<SourceWhereUniqueInput>>;
+  create?: InputMaybe<Array<SourceCreateInput>>;
+};
+
+export type SourceRelateToManyForUpdateInput = {
+  connect?: InputMaybe<Array<SourceWhereUniqueInput>>;
+  create?: InputMaybe<Array<SourceCreateInput>>;
+  disconnect?: InputMaybe<Array<SourceWhereUniqueInput>>;
+  set?: InputMaybe<Array<SourceWhereUniqueInput>>;
+};
+
+export type SourceUpdateArgs = {
+  data: SourceUpdateInput;
+  where: SourceWhereUniqueInput;
+};
+
+export type SourceUpdateInput = {
+  accessedDate?: InputMaybe<Scalars['CalendarDay']['input']>;
+  authors?: InputMaybe<Scalars['String']['input']>;
+  kind?: InputMaybe<Scalars['String']['input']>;
+  notes?: InputMaybe<Scalars['String']['input']>;
+  publishedDate?: InputMaybe<Scalars['CalendarDay']['input']>;
+  publisher?: InputMaybe<Scalars['String']['input']>;
+  title?: InputMaybe<Scalars['String']['input']>;
+  url?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type SourceWhereInput = {
+  AND?: InputMaybe<Array<SourceWhereInput>>;
+  NOT?: InputMaybe<Array<SourceWhereInput>>;
+  OR?: InputMaybe<Array<SourceWhereInput>>;
+  accessedDate?: InputMaybe<CalendarDayNullableFilter>;
+  authors?: InputMaybe<StringFilter>;
+  id?: InputMaybe<IdFilter>;
+  kind?: InputMaybe<StringNullableFilter>;
+  notes?: InputMaybe<StringFilter>;
+  publishedDate?: InputMaybe<CalendarDayNullableFilter>;
+  publisher?: InputMaybe<StringFilter>;
+  title?: InputMaybe<StringFilter>;
+  url?: InputMaybe<StringFilter>;
+};
+
+export type SourceWhereUniqueInput = {
+  id?: InputMaybe<Scalars['ID']['input']>;
 };
 
 export type StringFilter = {

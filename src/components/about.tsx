@@ -2,7 +2,7 @@ import { useState } from "react";
 import PhotoCarousel from "@/components/photo-carousel";
 import IdleScrollArea from "@/components/idle-scroll-area";
 import TextHighlighterContainer from "@/components/text-highlighter-container";
-import Button from "@/components/common/button";
+import { SocialLinks } from "@/components/social-links";
 import {
   renderDocumentNodes,
   type Element as DocumentElement
@@ -118,44 +118,10 @@ export const About = ({ touch, data }: Props) => {
             </TextHighlighterContainer>
           </div>
 
-          <div className="mt-1 flex w-full items-center justify-between md:mt-2 md:justify-center">
-            {personalLinkList?.links?.map((link) => {
-              const {
-                label,
-                url,
-                newTab,
-                icon,
-                isDownload,
-                downloadValue,
-                downloadFile
-              } = link;
-
-              return (
-                <Button
-                  type="button"
-                  key={`social-links-${url}`}
-                  buttonText={label}
-                  aria-label={label || undefined}
-                  touch={touch}
-                  href={
-                    isDownload && downloadFile?.file?.url
-                      ? downloadFile?.file?.url
-                      : url
-                  }
-                  newTab={newTab}
-                  download={isDownload && downloadValue ? downloadValue : null}
-                  icon={
-                    icon?.svg?.file?.url && (
-                      <CustomSvg
-                        source={icon?.svg?.file?.url || ""}
-                        size={28}
-                      />
-                    )
-                  }
-                />
-              );
-            })}
-          </div>
+          <SocialLinks
+            links={personalLinkList?.links ?? []}
+            touch={touch}
+          />
         </div>
         <div
           className={`grid w-full transition-all duration-700 lg:mt-2 lg:w-auto lg:grow lg:grid-rows-[1fr] ${

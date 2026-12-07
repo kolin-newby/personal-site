@@ -26,28 +26,12 @@ query GetSiteData {
     }
   }
   personalLinkList {
-    links {
-      label
-      url
-      newTab
-      isDownload
-      downloadValue
-      downloadFile {
-        title
-        altText
-        file {
-          url
-        }
-      }
-      icon {
-        label
-        svg {
-          file {
-            url
-          }
-          title
-          altText
-        }
+    # Top-level links only: sub-links are links too, and show inside their
+    # parent's dropdown instead (Link's parent/children in Keystone).
+    links(where: { parent: null }) {
+      ...SocialLink
+      children(orderBy: [{ label: asc }]) {
+        ...SocialLink
       }
     }
   }
@@ -99,5 +83,31 @@ query GetSiteData {
   # access filter), so there's no status filter here.
   articles(orderBy: [{ publishedAt: desc }]) {
     ...ArticleSummary
+  }
+}
+
+fragment SocialLink on Link {
+  id
+  label
+  url
+  newTab
+  isDownload
+  downloadValue
+  downloadFile {
+    title
+    altText
+    file {
+      url
+    }
+  }
+  icon {
+    label
+    svg {
+      file {
+        url
+      }
+      title
+      altText
+    }
   }
 }

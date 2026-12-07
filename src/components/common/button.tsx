@@ -12,6 +12,8 @@ type Props = Omit<React.HTMLAttributes<HTMLElement>, "children"> & {
   disabled?: boolean;
   buttonText?: string | null;
   icon?: React.ReactNode;
+  // Shown after the text, such as a dropdown's chevron.
+  trailingIcon?: React.ReactNode;
   // Keeps the background visible and enables drag-to-pull on touch devices.
   touch?: boolean | null;
   // Palette index for the default gradient; random when omitted.
@@ -44,6 +46,7 @@ const Button = ({
   disabled,
   buttonText = null,
   icon = null,
+  trailingIcon = null,
   touch = false,
   buttonIndex = null,
   gradient = true,
@@ -205,6 +208,7 @@ const Button = ({
             </span>
           )}
           {buttonText && <span>{buttonText}</span>}
+          {trailingIcon}
         </span>
       </>
     )

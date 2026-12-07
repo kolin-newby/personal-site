@@ -1,0 +1,54 @@
+# What the Content page lists for each article.
+fragment ArticleSummary on Article {
+  id
+  title
+  slug
+  summary
+  publishedAt
+  coverImage {
+    id
+    altText
+    image {
+      url
+      width
+      height
+    }
+  }
+  keywords {
+    id
+    name
+  }
+}
+
+fragment SourceDetails on Source {
+  id
+  title
+  authors
+  publisher
+  kind
+  url
+  publishedDate
+  accessedDate
+}
+
+query GetArticle($slug: String!) {
+  article(where: { slug: $slug }) {
+    ...ArticleSummary
+    content {
+      # Fills in the data of each inline citation and of the sources, images
+      # and files that component blocks point to, using the `selection` each
+      # one has in the Keystone schema.
+      document(hydrateRelationships: true)
+    }
+    furtherReading {
+      ...SourceDetails
+    }
+  }
+}
+
+# Paths to prerender at build time (react-router.config.ts).
+query GetArticleSlugs {
+  articles {
+    slug
+  }
+}

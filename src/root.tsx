@@ -17,7 +17,7 @@ import {
 } from "@tanstack/react-query";
 import Navbar from "@/components/navbar";
 import { useHasTouch } from "@/common/use-media-query";
-import { getDehydratedSiteData } from "./site-data.server";
+import { getDehydratedPageData } from "./site-data.server";
 import type { Route } from "./+types/root";
 
 // Structured data, so search engines tie the site to its owner's other
@@ -118,10 +118,12 @@ export function Layout({ children }: { children: ReactNode }) {
   );
 }
 
-export const loader = () => getDehydratedSiteData();
+export const loader = ({ request }: Route.LoaderArgs) =>
+  getDehydratedPageData(new URL(request.url).pathname);
 
 // The data comes from the build and react-query refetches it in the browser,
-// so navigating between pages never needs the loader again.
+// so navigating between pages never needs the loader again. (An article
+// opened by navigating is fetched in the browser.)
 export const shouldRevalidate: ShouldRevalidateFunction = () => false;
 
 export default function Root({ loaderData }: Route.ComponentProps) {

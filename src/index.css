@@ -23,6 +23,26 @@
   @apply bg-linear-to-br from-gray-200 to-gray-50 shadow-inner;
 }
 
+/* For an inset card that is a link: the gradient, drawn twice the card's
+   size, slides from its darker corner to its lighter one on hover. */
+@utility inset-card-shift {
+  background-size: 200% 200%;
+  background-position: 0% 0%;
+  transition: background-position 500ms ease-out;
+
+  @media (hover: hover) {
+    &:hover {
+      background-position: 100% 100%;
+    }
+  }
+  &:focus-within {
+    background-position: 100% 100%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
 /* Registered so the fade can transition - Tailwind's mask-* variables are
    untyped and snap between values. Set --fade-b-size to show the fade. */
 @property --fade-b-size {
@@ -38,6 +58,52 @@
     transparent
   );
   transition: --fade-b-size 300ms ease-out;
+}
+
+/* Article content from the CMS (components/article/article-body.tsx), whose
+   elements carry no classes of their own. :where() keeps these weaker than
+   the classes component blocks do set. */
+@layer components {
+  .article-body {
+    line-height: 1.75;
+
+    :where(h2) {
+      @apply mt-10 mb-3 text-2xl font-bold;
+    }
+    :where(h3) {
+      @apply mt-8 mb-2 text-xl font-bold;
+    }
+    :where(h4, h5, h6) {
+      @apply mt-6 mb-2 font-bold;
+    }
+    :where(ul, ol) {
+      @apply mb-[0.75em] pl-6;
+    }
+    :where(ul) {
+      @apply list-disc;
+    }
+    :where(ol) {
+      @apply list-decimal;
+    }
+    :where(blockquote) {
+      @apply border-l-4 border-gray-400 pl-4 text-gray-700 italic;
+    }
+    :where(:not(figure) > blockquote) {
+      @apply my-6;
+    }
+    :where(pre) {
+      @apply my-6 overflow-x-auto rounded-md bg-gray-800 p-4 text-sm text-gray-100;
+    }
+    :where(:not(pre) > code) {
+      @apply rounded bg-gray-300/60 px-1 text-[0.9em];
+    }
+    :where(kbd) {
+      @apply rounded border border-gray-400 px-1 text-[0.9em];
+    }
+    :where(hr) {
+      @apply my-10 border-gray-400;
+    }
+  }
 }
 
 body {

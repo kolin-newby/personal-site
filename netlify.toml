@@ -20,6 +20,14 @@
   status = 200
   force = true
 
+# Articles published since the last build have no prerendered page. Not
+# forced, so prerendered pages are still served as they are; anything else
+# under /content gets the app shell, which fetches the article in the browser.
+[[redirects]]
+  from = "/content/*"
+  to = "/__spa-fallback.html"
+  status = 200
+
 # CMS images the image CDN may fetch and resize.
 [images]
   remote_images = ["https://images\\.kolinnewby\\.dev/.*"]

@@ -1,6 +1,7 @@
 // Vendored from @keystone-6/document-renderer (MIT) rather than installed as a
 // dependency, since its React peer range (16-18) conflicts with this project's React 19.
-// Trimmed to the default renderers - no overrides or component blocks.
+// Trimmed down: no `block` wrapper renderer, and empty child fields of a
+// component block arrive as null (see createComponentBlockProps).
 import { cloneElement, Fragment, type JSX, type ReactElement, type ReactNode } from "react";
 
 export type Node = Element | Text;
@@ -29,7 +30,7 @@ type Component<Props> = (props: Props) => ReactNode;
 
 type TextAlign = "center" | "end" | undefined;
 type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
-type RelationshipData = {
+export type RelationshipData = {
   id: string;
   label: string | undefined;
   data: Record<string, unknown> | undefined;
@@ -67,7 +68,29 @@ interface Renderers {
   };
 }
 
-const renderers: Renderers = {
+// Renderers to use in place of the defaults below.
+export type RendererOverrides = {
+  inline?: Partial<Renderers["inline"]>;
+  block?: Partial<Renderers["block"]>;
+};
+
+// Keyed by the names in the Keystone schema's `componentBlocks`. Each gets
+// the block's props as stored in the document - relationship props hydrated
+// when queried with `hydrateRelationships: true` - with each child field
+// (`fields.child`) replaced by its rendered content, or null if it's empty.
+export type ComponentBlocks = Record<string, Component<never>>;
+
+export type RenderOptions = {
+  renderers?: RendererOverrides;
+  componentBlocks?: ComponentBlocks;
+};
+
+type Context = {
+  renderers: Renderers;
+  componentBlocks: ComponentBlocks;
+};
+
+const defaultRenderers: Renderers = {
   inline: {
     bold: "strong",
     code: "code",
@@ -130,8 +153,49 @@ const renderers: Renderers = {
   },
 };
 
-function renderNode(_node: Element | Text): ReactElement {
-  if (typeof _node.text === "string") {
+export const isText = (node: Node): node is Text => typeof node.text === "string";
+
+// The text of a node and everything inside it.
+export const nodeText = (node: Node): string =>
+  isText(node) ? node.text : node.children.map(nodeText).join("");
+
+function setAtPath(
+  obj: Record<string | number, unknown>,
+  propPath: readonly (string | number)[],
+  value: unknown,
+) {
+  const [first, ...rest] = propPath;
+  if (first === undefined) return;
+  if (rest.length === 0) {
+    obj[first] = value;
+  } else {
+    setAtPath(obj[first] as Record<string | number, unknown>, rest, value);
+  }
+}
+
+// A component block's child fields are stored as its children (one
+// component-block-prop or component-inline-prop node each, naming the prop
+// it fills in `propPath`) rather than in `props`. This puts each one's
+// rendered content back in its place. Unlike upstream, an empty one becomes
+// null, so blocks can leave out e.g. an unused caption.
+function createComponentBlockProps(node: Element, children: ReactElement[]) {
+  const props = structuredClone(node.props ?? {}) as Record<string, unknown>;
+  node.children.forEach((child, i) => {
+    const propPath = !isText(child) ? child.propPath : undefined;
+    if (Array.isArray(propPath)) {
+      setAtPath(
+        props,
+        propPath,
+        nodeText(child).trim() === "" ? null : children[i],
+      );
+    }
+  });
+  return props;
+}
+
+function renderNode(_node: Element | Text, ctx: Context): ReactElement {
+  const { renderers } = ctx;
+  if (isText(_node)) {
     let child = <Fragment>{_node.text}</Fragment>;
     (Object.keys(renderers.inline) as (keyof typeof renderers.inline)[]).forEach(
       (markName) => {
@@ -144,9 +208,9 @@ function renderNode(_node: Element | Text): ReactElement {
 
     return child;
   }
-  const node = _node as Element;
+  const node = _node;
   const children = node.children.map((x, i) =>
-    cloneElement(renderNode(x), { key: i }),
+    cloneElement(renderNode(x, ctx), { key: i }),
   );
   switch (node.type as string) {
     case "blockquote": {
@@ -180,6 +244,15 @@ function renderNode(_node: Element | Text): ReactElement {
         />
       );
     }
+    case "component-block": {
+      const Block = ctx.componentBlocks[node.component as string] as
+        | Component<Record<string, unknown>>
+        | undefined;
+      if (Block) {
+        return <Block {...createComponentBlockProps(node, children)} />;
+      }
+      break;
+    }
     case "ordered-list":
     case "unordered-list": {
       return (
@@ -208,6 +281,16 @@ function renderNode(_node: Element | Text): ReactElement {
 // Renders each top-level document node to a React element array, so callers can
 // splice the result directly into another element's children (e.g. for text-scanning
 // wrappers that need to see the actual text nodes, not a nested component).
-export function renderDocumentNodes(document: Element[]): ReactElement[] {
-  return document.map((x, i) => cloneElement(renderNode(x), { key: i }));
+export function renderDocumentNodes(
+  document: Element[],
+  { renderers, componentBlocks = {} }: RenderOptions = {},
+): ReactElement[] {
+  const ctx: Context = {
+    renderers: {
+      inline: { ...defaultRenderers.inline, ...renderers?.inline },
+      block: { ...defaultRenderers.block, ...renderers?.block },
+    },
+    componentBlocks,
+  };
+  return document.map((x, i) => cloneElement(renderNode(x, ctx), { key: i }));
 }

@@ -19,6 +19,7 @@ type Props = Omit<React.HTMLAttributes<HTMLElement>, "children"> & {
   // via `backgroundClassName`.
   gradient?: boolean;
   backgroundClassName?: string;
+  iconClassName?: string;
 };
 
 // How far the background is allowed to drift toward the cursor, in px.
@@ -52,6 +53,7 @@ const Button = ({
   buttonIndex = null,
   gradient = true,
   className,
+  iconClassName,
   backgroundClassName,
   onClick,
   ...props
@@ -198,7 +200,11 @@ const Button = ({
           />
         )}
         <span className="relative z-10 flex items-center gap-2">
-          {icon && <span className="flex shrink-0 items-center">{icon}</span>}
+          {icon && (
+            <span className={`${iconClassName} flex shrink-0 items-center`}>
+              {icon}
+            </span>
+          )}
           {buttonText && <span>{buttonText}</span>}
         </span>
       </>

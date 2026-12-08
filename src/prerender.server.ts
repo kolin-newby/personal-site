@@ -16,8 +16,8 @@ export const serverClient = (apiUrl: string) => {
   ).toString();
   return {
     endpoint,
-    // Node's fetch sends "node" as its User-Agent, which gets a 403 from
-    // Netlify's build machines (directly or through the /api proxy).
+    // Node's fetch sends "node" as its User-Agent, which Cloudflare (in
+    // front of Keystone) can take for a bot and challenge with a 403.
     client: createClient(endpoint, { "User-Agent": "personal-site-prerender" })
   };
 };

@@ -123,9 +123,9 @@ const SourceCard = ({ source }: { source: CitedSource }) => {
 };
 
 export const FurtherReading = ({ sources }: { sources: CitedSource[] }) => (
-  <section aria-labelledby="further-reading-heading" className="mt-10">
-    <h2 id="further-reading-heading" className="mb-4 text-xl font-bold">
-      Further reading
+  <section aria-labelledby="helpful-resources-heading" className="mt-10">
+    <h2 id="helpful-resources-heading" className="mb-4 text-xl font-bold">
+      Helpful Resources
     </h2>
     {/* As many 16rem-or-wider columns as fit, so one on a phone. min()
         keeps a lone column from overflowing a screen narrower than 16rem. */}
